@@ -1,6 +1,6 @@
 {
   "name": "obsidian-audio-transcript",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Plugin for Audio Transcript",
   "main": "main.js",
   "scripts": {
