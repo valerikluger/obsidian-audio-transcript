@@ -10,11 +10,13 @@ import {
   requestUrl,
 } from "obsidian";
 
-const LOGO_DATA_URI = "data:image/jpeg;base64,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";
+const LOGO_DATA_URI = "data:image/jpeg;base64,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";
 
-const APPLE_ICON_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.14 1.85-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg>`;
+const APPLE_ICON_PATH =
+  "M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.14 1.85-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z";
 
-const PLAY_ICON_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>`;
+const PLAY_ICON_PATH =
+  "M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z";
 
 const APP_STORE_URL = "https://apps.apple.com/app/audio-transcript/id6757190479";
 const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.valerikluger.audiotranscript";
@@ -41,6 +43,17 @@ const DEFAULT_SETTINGS: AudioTranscriptSettings = {
   overwriteExisting: false,
 };
 
+interface ApiErrorResponse {
+  error?: string;
+}
+
+interface LoginResponse extends ApiErrorResponse {
+  token?: string;
+  user?: {
+    email?: string;
+  };
+}
+
 interface RecordingListItem {
   id: number;
   uuid?: string;
@@ -54,6 +67,10 @@ interface RecordingListItem {
   updated_at?: string;
 }
 
+interface RecordingsListResponse extends ApiErrorResponse {
+  recordings?: RecordingListItem[];
+}
+
 interface RecordingDetail extends RecordingListItem {
   transcript_text?: string | null;
   summary_text?: string | null;
@@ -61,8 +78,24 @@ interface RecordingDetail extends RecordingListItem {
   structured_json?: {
     studio_audio_relpath?: string | null;
     original_audio_relpath?: string | null;
-    [key: string]: any;
+    [key: string]: unknown;
   } | null;
+}
+
+function getErrorMessage(err: unknown): string {
+  if (err instanceof Error) return err.message;
+  return String(err);
+}
+
+function createSvgIcon(parent: HTMLElement, pathData: string): void {
+  const svgNs = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNs, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(svgNs, "path");
+  path.setAttribute("d", pathData);
+  svg.appendChild(path);
+  parent.appendChild(svg);
 }
 
 function sanitizeFileName(name: string): string {
@@ -159,7 +192,8 @@ export default class AudioTranscriptPlugin extends Plugin {
   }
 
   async loadSettings() {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    const saved = (await this.loadData()) as Partial<AudioTranscriptSettings> | null;
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, saved ?? {});
   }
 
   async saveSettings() {
@@ -179,7 +213,7 @@ export default class AudioTranscriptPlugin extends Plugin {
       throw: false,
     });
 
-    const data = res.json;
+    const data = res.json as LoginResponse | null;
     if (res.status !== 200 || !data?.token) {
       throw new Error(data?.error || `Login failed (HTTP ${res.status})`);
     }
@@ -205,14 +239,15 @@ export default class AudioTranscriptPlugin extends Plugin {
       throw: false,
     });
 
+    const data = res.json as RecordingsListResponse | null;
     if (res.status === 401) {
       throw new Error("Session expired. Please log in again in Settings.");
     }
     if (res.status !== 200) {
-      throw new Error(res.json?.error || `Failed to fetch recordings (HTTP ${res.status})`);
+      throw new Error(data?.error || `Failed to fetch recordings (HTTP ${res.status})`);
     }
 
-    return res.json?.recordings || [];
+    return data?.recordings ?? [];
   }
 
   async fetchRecordingDetail(id: number): Promise<RecordingDetail> {
@@ -225,17 +260,18 @@ export default class AudioTranscriptPlugin extends Plugin {
       throw: false,
     });
 
+    const errData = res.json as ApiErrorResponse | null;
     if (res.status === 401) {
       throw new Error("Session expired. Please log in again in Settings.");
     }
     if (res.status === 402 || res.status === 403) {
       throw new Error(
-        res.json?.error ||
+        errData?.error ||
           "An active subscription via audio-transcript.com or the Audio Transcript iOS/Android app is required."
       );
     }
     if (res.status !== 200) {
-      throw new Error(res.json?.error || `Failed to load recording #${id} (HTTP ${res.status})`);
+      throw new Error(errData?.error || `Failed to load recording #${id} (HTTP ${res.status})`);
     }
 
     return res.json as RecordingDetail;
@@ -414,9 +450,9 @@ export default class AudioTranscriptPlugin extends Plugin {
 
       notice.hide();
       new Notice(`Sync complete: ${imported} imported, ${skipped} skipped.`);
-    } catch (err: any) {
+    } catch (err: unknown) {
       notice.hide();
-      new Notice(`Sync error: ${err?.message || err}`);
+      new Notice(`Sync error: ${getErrorMessage(err)}`);
     }
   }
 }
@@ -445,11 +481,13 @@ class RecordingsModal extends Modal {
     });
 
     const syncAllBtn = headerEl.createEl("button", { text: "Sync All New" });
-    syncAllBtn.addEventListener("click", async () => {
-      syncAllBtn.disabled = true;
-      await this.plugin.syncAllNewRecordings();
-      syncAllBtn.disabled = false;
-      this.renderList();
+    syncAllBtn.addEventListener("click", () => {
+      void (async () => {
+        syncAllBtn.disabled = true;
+        await this.plugin.syncAllNewRecordings();
+        syncAllBtn.disabled = false;
+        this.renderList();
+      })();
     });
 
     this.listEl = contentEl.createDiv({ cls: "at-recording-list" });
@@ -459,7 +497,9 @@ class RecordingsModal extends Modal {
     searchInput.addEventListener("input", () => {
       this.searchQuery = searchInput.value.trim();
       if (debounceTimer) window.clearTimeout(debounceTimer);
-      debounceTimer = window.setTimeout(() => this.loadRecordings(), 300);
+      debounceTimer = window.setTimeout(() => {
+        void this.loadRecordings();
+      }, 300);
     });
 
     await this.loadRecordings();
@@ -471,9 +511,9 @@ class RecordingsModal extends Modal {
     try {
       this.recordings = await this.plugin.fetchRecordings(this.searchQuery);
       this.renderList();
-    } catch (err: any) {
+    } catch (err: unknown) {
       this.listEl.empty();
-      this.listEl.setText(`Error: ${err?.message || err}`);
+      this.listEl.setText(`Error: ${getErrorMessage(err)}`);
     }
   }
 
@@ -506,18 +546,20 @@ class RecordingsModal extends Modal {
         text: alreadyExists && !this.plugin.settings.overwriteExisting ? "Open" : "Import",
       });
 
-      btn.addEventListener("click", async () => {
-        btn.disabled = true;
-        btn.setText("Importing...");
-        try {
-          await this.plugin.importRecording(rec.id, true);
-          new Notice(`Imported "${title}"`);
-          this.close();
-        } catch (err: any) {
-          new Notice(`Import failed: ${err?.message || err}`);
-          btn.disabled = false;
-          btn.setText("Import");
-        }
+      btn.addEventListener("click", () => {
+        void (async () => {
+          btn.disabled = true;
+          btn.setText("Importing...");
+          try {
+            await this.plugin.importRecording(rec.id, true);
+            new Notice(`Imported "${title}"`);
+            this.close();
+          } catch (err: unknown) {
+            new Notice(`Import failed: ${getErrorMessage(err)}`);
+            btn.disabled = false;
+            btn.setText("Import");
+          }
+        })();
       });
     }
   }
@@ -549,13 +591,13 @@ class AudioTranscriptSettingTab extends PluginSettingTab {
         alt: "Audio Transcript Logo",
       },
     });
-    headerEl.createEl("h2", { text: "Audio Transcript", cls: "at-settings-title" });
+    headerEl.createDiv({ text: "Audio Transcript App", cls: "at-settings-title" });
 
     // Subscription Notice + App Store / Google Play Download Buttons
     const noticeEl = containerEl.createDiv({ cls: "at-pro-notice" });
     noticeEl.createEl("strong", { text: "Subscription Required: " });
     noticeEl.appendText(
-      "To import transcribed text, recordings, and audio files into Obsidian, you need an active subscription either via the "
+      "To import transcribed text, recordings, and audio files, you need an active subscription either via the "
     );
     noticeEl.createEl("a", {
       text: "audio-transcript.com",
@@ -572,7 +614,7 @@ class AudioTranscriptSettingTab extends PluginSettingTab {
       attr: { target: "_blank", rel: "noopener noreferrer" },
     });
     const iosIcon = iosBtn.createSpan();
-    iosIcon.innerHTML = APPLE_ICON_SVG;
+    createSvgIcon(iosIcon, APPLE_ICON_PATH);
     const iosText = iosBtn.createDiv({ cls: "at-store-btn-text" });
     iosText.createSpan({ cls: "at-store-btn-sub", text: "Download on the" });
     iosText.createSpan({ cls: "at-store-btn-main", text: "App Store" });
@@ -584,7 +626,7 @@ class AudioTranscriptSettingTab extends PluginSettingTab {
       attr: { target: "_blank", rel: "noopener noreferrer" },
     });
     const androidIcon = androidBtn.createSpan();
-    androidIcon.innerHTML = PLAY_ICON_SVG;
+    createSvgIcon(androidIcon, PLAY_ICON_PATH);
     const androidText = androidBtn.createDiv({ cls: "at-store-btn-text" });
     androidText.createSpan({ cls: "at-store-btn-sub", text: "Get it on" });
     androidText.createSpan({ cls: "at-store-btn-main", text: "Google Play" });
@@ -667,8 +709,8 @@ class AudioTranscriptSettingTab extends PluginSettingTab {
                 this.passwordInput = "";
                 new Notice("Successfully logged in to Audio Transcript!");
                 this.display();
-              } catch (err: any) {
-                new Notice(`Login failed: ${err?.message || err}`);
+              } catch (err: unknown) {
+                new Notice(`Login failed: ${getErrorMessage(err)}`);
                 btn.setDisabled(false);
                 btn.setButtonText("Log in");
               }
@@ -676,7 +718,7 @@ class AudioTranscriptSettingTab extends PluginSettingTab {
         );
     }
 
-    containerEl.createEl("h3", { text: "Import Options" });
+    new Setting(containerEl).setName("Import Options").setHeading();
 
     new Setting(containerEl)
       .setName("Notes Folder")
@@ -730,7 +772,7 @@ class AudioTranscriptSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Overwrite Existing Notes")
-      .setDesc("Off by default so your edited transcripts in Obsidian are never overwritten.")
+      .setDesc("Off by default so your edited transcripts are never overwritten.")
       .addToggle((toggle) =>
         toggle
           .setValue(this.plugin.settings.overwriteExisting)

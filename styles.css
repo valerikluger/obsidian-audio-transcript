@@ -17,6 +17,9 @@
 
 .at-settings-title {
   margin: 0;
+  font-size: var(--h2-size, 1.4em);
+  font-weight: var(--h2-weight, 600);
+  line-height: 1.2;
 }
 
 .at-pro-notice {
@@ -36,23 +39,24 @@
   margin-top: 10px;
 }
 
-.at-store-btn {
+.at-pro-notice a.at-store-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
   border-radius: 7px;
   background: #0f172a;
-  color: #ffffff !important;
-  text-decoration: none !important;
+  color: #ffffff;
+  text-decoration: none;
   border: 1px solid rgba(255, 255, 255, 0.14);
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.at-store-btn:hover {
+.at-pro-notice a.at-store-btn:hover {
   opacity: 0.9;
   transform: translateY(-1px);
-  color: #ffffff !important;
+  color: #ffffff;
+  text-decoration: none;
 }
 
 .at-store-btn svg {

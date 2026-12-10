@@ -1,7 +1,7 @@
 {
   "name": "obsidian-audio-transcript",
-  "version": "1.0.0",
-  "description": "Obsidian plugin for Audio Transcript",
+  "version": "1.0.2",
+  "description": "Plugin for Audio Transcript",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",

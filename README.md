@@ -1,8 +1,8 @@
-# Audio Transcript for Obsidian
+# Audio Transcript App
 
-Import your **Audio Transcript** recordings, audio files (Original Voice & Studio Mix), AI summaries, and transcribed text directly into your Obsidian vault.
+Import your **Audio Transcript** recordings, audio files (Original Voice & Studio Mix), AI summaries, and transcribed text directly into your vault.
 
-> **Subscription Required:** To import transcribed text, recordings, and audio files into Obsidian, you need an active subscription either via the [audio-transcript.com](https://audio-transcript.com/) website or through the **Audio Transcript** iOS or Android app.
+> **Subscription Required:** To import transcribed text, recordings, and audio files, you need an active subscription either via the [audio-transcript.com](https://audio-transcript.com/) website or through the **Audio Transcript** iOS or Android app.
 
 ### Get Audio Transcript
 
@@ -12,16 +12,16 @@ Import your **Audio Transcript** recordings, audio files (Original Voice & Studi
 
 ## Features
 
-- **Direct Audio Import:** Downloads your original voice recording and (when available) your Studio Mix directly into your vault and embeds them with Obsidian's native audio player.
+- **Direct Audio Import:** Downloads your original voice recording and (when available) your Studio Mix directly into your vault and embeds them with the native audio player.
 - **Clean Markdown Transcripts & AI Summaries:** Converts your transcripts and summaries into structured Markdown notes with YAML frontmatter.
 - **Browse or Sync All:** Pick individual recordings from the search modal or sync all new recordings in one click.
-- **Non-Destructive:** Existing notes are never overwritten by default so you can safely edit and expand your transcripts in Obsidian.
+- **Non-Destructive:** Existing notes are never overwritten by default so you can safely edit and expand your transcripts.
 
 ## Setup & Usage
 
-1. Install and enable **Audio Transcript** in **Settings → Community plugins**.
-2. Open **Settings → Audio Transcript** and log in with your Audio Transcript account (Email & Password).
-3. Use the **Command Palette** (`Ctrl/Cmd + P`) → **Audio Transcript: Browse & Import Recordings** (or click the microphone icon in the left ribbon).
+1. Install and enable **Audio Transcript App** in **Settings → Community plugins**.
+2. Open **Settings → Audio Transcript App** and log in with your Audio Transcript account (Email & Password).
+3. Use the **Command Palette** (`Ctrl/Cmd + P`) → **Audio Transcript App: Browse & Import Recordings** (or click the microphone icon in the left ribbon).
 
 ## Development & Build
 
