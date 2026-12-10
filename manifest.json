@@ -1,9 +1,9 @@
 {
   "id": "audio-transcript-app",
   "name": "Audio Transcript App",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersion": "1.0.0",
-  "description": "Import your Audio Transcript recordings, audio files (Original & Studio), AI summaries, and transcribed text into Obsidian. Requires an active subscription via audio-transcript.com or the iOS/Android app.",
+  "description": "Import your Audio Transcript recordings, audio files (Original & Studio), AI summaries, and transcribed text. Requires an active subscription via audio-transcript.com or the iOS/Android app.",
   "author": "Audio Transcript",
   "authorUrl": "https://audio-transcript.com",
   "isDesktopOnly": false
